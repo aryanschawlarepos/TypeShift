@@ -3,12 +3,15 @@
   const shared = globalThis.TypeShiftShared;
   const fonts = globalThis.TypeShiftFonts || [];
   const STYLE_ID = "typeshift-style";
+  const SIZE_ATTR = "data-typeshift-base";
   const SKIP_FONT = ":not(script):not(style):not(noscript):not(svg):not(pre):not(code):not(kbd):not(samp):not(math):not(.fa):not(.fas):not(.far):not(.fab):not(.material-icons)";
+  const SKIP_SIZE = "script,style,noscript,svg,pre,code,kbd,samp,math,.fa,.fas,.far,.fab,.material-icons";
 
   const state = {
     settings: shared.cloneSettings(shared.DEFAULT_SETTINGS),
     observer: null,
-    loadedFonts: new Set()
+    loadedFonts: new Set(),
+    sizeScale: 1
   };
 
   function currentLocation() {
@@ -30,7 +33,6 @@
     const align = style.alignment === "siteDefault" ? "" : `text-align: ${style.alignment} !important;`;
     const tracking = style.letterSpacing === 0 ? "" : `letter-spacing: ${style.letterSpacing}px !important;`;
     const wordSpacing = style.wordSpacing === 0 ? "" : `word-spacing: ${style.wordSpacing}px !important;`;
-    const size = style.sizePercent === 100 ? "" : `font-size: ${style.sizePercent}% !important;`;
     const paragraphs = style.paragraphSpacing > 0
       ? `html.typeshift-on p, html.typeshift-on li { margin-bottom: ${style.paragraphSpacing}px !important; }`
       : "";
@@ -44,9 +46,100 @@
         ${wordSpacing}
         ${align}
       }
-      ${size ? `html.typeshift-on body { ${size} }` : ""}
       ${paragraphs}
     `;
+  }
+
+  function skippedForSize(el) {
+    return !el || el.nodeType !== 1 || Boolean(el.closest(SKIP_SIZE));
+  }
+
+  function parentAlreadyScaled(el) {
+    const parent = el.parentElement;
+    return Boolean(
+      parent &&
+      parent.hasAttribute(SIZE_ATTR) &&
+      parent.style.getPropertyPriority("font-size") === "important"
+    );
+  }
+
+  function dependsOnParentSize(el) {
+    const parent = el.parentElement;
+    if (!parent) return false;
+    const before = getComputedStyle(el).fontSize;
+    const previous = parent.style.getPropertyValue("font-size");
+    const priority = parent.style.getPropertyPriority("font-size");
+    const probe = `${(parseFloat(before) || 16) + 17}px`;
+    parent.style.setProperty("font-size", probe, "important");
+    const after = getComputedStyle(el).fontSize;
+    if (previous) parent.style.setProperty("font-size", previous, priority);
+    else parent.style.removeProperty("font-size");
+    return before !== after;
+  }
+
+  function captureBase(el, scale) {
+    if (skippedForSize(el) || el.hasAttribute(SIZE_ATTR)) return;
+    const computed = parseFloat(getComputedStyle(el).fontSize);
+    if (!Number.isFinite(computed) || computed <= 0) return;
+    const inheritedFromScaledParent = scale !== 1 && parentAlreadyScaled(el) && dependsOnParentSize(el);
+    const base = inheritedFromScaledParent ? computed / scale : computed;
+    el.setAttribute(SIZE_ATTR, String(base));
+  }
+
+  function captureTree(root, scale) {
+    if (!root) return;
+    if (root.nodeType === 11) {
+      root.childNodes.forEach((child) => captureTree(child, scale));
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (root === document.documentElement || root === document.head) {
+      if (document.body) captureTree(document.body, scale);
+      return;
+    }
+    captureBase(root, scale);
+    root.querySelectorAll("*").forEach((el) => captureBase(el, scale));
+  }
+
+  function scaleElement(el, scale) {
+    if (skippedForSize(el)) return;
+    const base = Number(el.getAttribute(SIZE_ATTR));
+    if (!Number.isFinite(base) || base <= 0) return;
+    el.style.setProperty("font-size", `${base * scale}px`, "important");
+  }
+
+  function scaleTree(root, scale) {
+    if (!root || scale === 1) return;
+    captureTree(root, scale);
+    if (root.nodeType === 11) {
+      root.childNodes.forEach((child) => scaleTree(child, scale));
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (root === document.documentElement || root === document.head) {
+      if (document.body) scaleTree(document.body, scale);
+      return;
+    }
+    scaleElement(root, scale);
+    root.querySelectorAll("*").forEach((el) => scaleElement(el, scale));
+  }
+
+  function clearSizeScale() {
+    document.querySelectorAll(`[${SIZE_ATTR}]`).forEach((el) => {
+      el.style.removeProperty("font-size");
+      el.removeAttribute(SIZE_ATTR);
+    });
+    state.sizeScale = 1;
+  }
+
+  function applySizeScale(sizePercent) {
+    const scale = sizePercent / 100;
+    if (!document.body || scale === 1) {
+      clearSizeScale();
+      return;
+    }
+    state.sizeScale = scale;
+    scaleTree(document.body, scale);
   }
 
   async function loadFace(family, fileName, weight) {
@@ -82,6 +175,7 @@
     document.documentElement.classList.remove("typeshift-on");
     const style = document.getElementById(STYLE_ID);
     if (style) style.remove();
+    clearSizeScale();
     if (state.observer) {
       state.observer.disconnect();
       state.observer = null;
@@ -107,9 +201,17 @@
     }
     styleEl.textContent = styleCss(resolved.style);
     document.documentElement.classList.add("typeshift-on");
+    applySizeScale(resolved.style.sizePercent);
     if (!state.observer) {
-      state.observer = new MutationObserver(() => {
-        if (!document.getElementById(STYLE_ID)) apply();
+      state.observer = new MutationObserver((mutations) => {
+        if (!document.getElementById(STYLE_ID)) {
+          apply();
+          return;
+        }
+        if (state.sizeScale === 1) return;
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((node) => scaleTree(node, state.sizeScale));
+        });
       });
       state.observer.observe(document.documentElement, { childList: true, subtree: true });
     }
