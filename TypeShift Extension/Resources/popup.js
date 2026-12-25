@@ -7,13 +7,31 @@ const previewEl = document.getElementById("preview");
 const statusEl = document.getElementById("status");
 const filtersEl = document.getElementById("filters");
 const fontsEl = document.getElementById("fonts");
+const searchEl = document.getElementById("font-search");
 
 let currentHost = "";
 let currentSettings = shared.cloneSettings(shared.DEFAULT_SETTINGS);
 let previewSettings = null;
 let currentFilter = "all";
+let searchQuery = "";
 let selectedFamily = shared.DEFAULT_STYLE.fontFamily;
 const faceLoads = new Map();
+const rowObserver = typeof IntersectionObserver === "function"
+  ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const row = entry.target;
+        const font = fontByID(row.dataset.fontId);
+        if (font) {
+          loadFace(font).then(() => {
+            const name = row.querySelector(".name");
+            if (name) name.style.fontFamily = `"${font.family}", sans-serif`;
+          });
+        }
+        rowObserver.unobserve(row);
+      }
+    }, { root: fontsEl, rootMargin: "48px" })
+  : null;
 
 function fontByFamily(family) {
   return fonts.find((font) => font.family === family) || null;
@@ -40,20 +58,22 @@ function filters() {
 }
 
 function visibleFonts() {
+  let list;
   if (currentFilter === "favorites") {
-    return (currentSettings.favoriteFontIDs || []).map(fontByID).filter(Boolean);
-  }
-  if (currentFilter === "recent") {
-    return (currentSettings.recentFontIDs || []).map(fontByID).filter(Boolean);
-  }
-  if (currentFilter.startsWith("group:")) {
+    list = (currentSettings.favoriteFontIDs || []).map(fontByID).filter(Boolean);
+  } else if (currentFilter === "recent") {
+    list = (currentSettings.recentFontIDs || []).map(fontByID).filter(Boolean);
+  } else if (currentFilter.startsWith("group:")) {
     const group = (currentSettings.fontGroups || []).find((item) => `group:${item.id}` === currentFilter);
-    return ((group && group.fontIDs) || []).map(fontByID).filter(Boolean);
+    list = ((group && group.fontIDs) || []).map(fontByID).filter(Boolean);
+  } else if (["accessibility", "serif", "sans", "mono"].includes(currentFilter)) {
+    list = fonts.filter((font) => font.category === currentFilter);
+  } else {
+    list = fonts;
   }
-  if (["accessibility", "serif", "sans", "mono"].includes(currentFilter)) {
-    return fonts.filter((font) => font.category === currentFilter);
-  }
-  return fonts;
+  const query = searchQuery.trim().toLowerCase();
+  if (!query) return list;
+  return list.filter((font) => font.family.toLowerCase().includes(query) || font.category.includes(query));
 }
 
 function renderFilters() {
@@ -74,27 +94,35 @@ function renderFilters() {
 }
 
 function renderFonts() {
+  if (rowObserver) rowObserver.disconnect();
   fontsEl.innerHTML = "";
   const list = visibleFonts();
   if (!list.length) {
-    statusEl.textContent = currentFilter === "favorites" ? "Star a font to keep it in Favorites." : "No fonts in this bubble yet.";
+    statusEl.textContent = currentFilter === "favorites"
+      ? "Star a font to keep it in Favorites."
+      : "No fonts match this filter.";
     return;
   }
+  if (statusEl.textContent === "Star a font to keep it in Favorites." || statusEl.textContent === "No fonts match this filter.") {
+    updateStatus();
+  }
   for (const font of list) {
-    const wrap = document.createElement("span");
-    wrap.className = "font-bubble";
-    wrap.setAttribute("aria-selected", String(font.family === selectedFamily));
+    const row = document.createElement("div");
+    row.className = "font-row";
+    row.dataset.fontId = font.id;
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", String(font.family === selectedFamily));
+
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "bubble";
+    button.className = "name";
     button.textContent = font.family;
-    button.style.fontFamily = `"${font.family}", sans-serif`;
-    button.setAttribute("aria-selected", String(font.family === selectedFamily));
     button.addEventListener("click", () => {
       chooseFont(font).catch((error) => {
         statusEl.textContent = String(error && error.message ? error.message : error);
       });
     });
+
     const star = document.createElement("button");
     star.type = "button";
     star.className = "star";
@@ -106,8 +134,15 @@ function renderFonts() {
       event.stopPropagation();
       toggleFavorite(font);
     });
-    wrap.append(button, star);
-    fontsEl.appendChild(wrap);
+
+    row.append(button, star);
+    fontsEl.appendChild(row);
+    if (rowObserver) rowObserver.observe(row);
+    else {
+      loadFace(font).then(() => {
+        button.style.fontFamily = `"${font.family}", sans-serif`;
+      });
+    }
   }
 }
 
@@ -126,7 +161,9 @@ function loadFace(font) {
 }
 
 async function renderPreview(family) {
+  const style = currentStyle();
   previewEl.style.fontFamily = `"${family}", sans-serif`;
+  previewEl.style.lineHeight = String(style.lineHeight);
   const record = fontByFamily(family);
   if (record) await loadFace(record);
 }
@@ -189,6 +226,19 @@ async function saveSettings(settings) {
   }
 }
 
+function updateStatus() {
+  const match = shared.findSiteRule(currentSettings, { hostname: currentHost, pathname: "/" });
+  if (!currentSettings.globalEnabled) {
+    statusEl.textContent = "TypeShift is off.";
+  } else if (!match) {
+    statusEl.textContent = "Tap a font to restyle this site.";
+  } else if (match.enabled === false) {
+    statusEl.textContent = "This site is turned off.";
+  } else {
+    statusEl.textContent = `This site uses ${selectedFamily}.`;
+  }
+}
+
 async function refresh() {
   const locationLike = await activeLocation();
   currentHost = locationLike.hostname;
@@ -198,17 +248,8 @@ async function refresh() {
   selectedFamily = currentStyle().fontFamily;
   renderPreview(selectedFamily);
   renderFilters();
+  updateStatus();
   renderFonts();
-  const match = shared.findSiteRule(currentSettings, locationLike);
-  if (!currentSettings.globalEnabled) {
-    statusEl.textContent = "TypeShift is off.";
-  } else if (!match) {
-    statusEl.textContent = "Tap a font bubble to restyle this site.";
-  } else if (match.enabled === false) {
-    statusEl.textContent = "This site is turned off.";
-  } else {
-    statusEl.textContent = `This site uses ${selectedFamily}.`;
-  }
 }
 
 async function chooseFont(font) {
@@ -249,6 +290,11 @@ async function toggleFavorite(font) {
   await saveSettings(next);
   renderFonts();
 }
+
+searchEl.addEventListener("input", () => {
+  searchQuery = searchEl.value;
+  renderFonts();
+});
 
 enabledEl.addEventListener("change", async () => {
   if (!previewMode()) {

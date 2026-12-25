@@ -18,8 +18,12 @@
       </label>
     </header>
     <p id="preview">The quick brown fox jumps over the lazy dog.</p>
-    <div id="filters" class="bubbles" role="tablist" aria-label="Font filters"></div>
-    <div id="fonts" class="bubbles fonts" role="listbox" aria-label="Reading fonts"></div>
+    <label class="search">
+      <span class="sr-only">Search fonts</span>
+      <input id="font-search" type="search" placeholder="Search fonts" autocomplete="off" />
+    </label>
+    <div id="filters" class="filters" role="tablist" aria-label="Font filters"></div>
+    <div id="fonts" class="font-list" role="listbox" aria-label="Reading fonts"></div>
     <p id="status">Reading saved settings…</p>
     <script src="shared.js"></script>
     <script src="fonts.js"></script>

@@ -8,6 +8,7 @@ struct StyleEditorView: View {
             FontPickerView(fontFamily: $style.fontFamily)
             Text("The quick brown fox jumps over the lazy dog.")
                 .font(.custom(style.fontFamily, size: 17 * style.sizePercent / 100))
+                .lineSpacing(max(0, (style.lineHeight - 1) * 17 * style.sizePercent / 100))
             Stepper("Weight \(style.fontWeight)", value: $style.fontWeight, in: 100...900, step: 100)
             slider("Size", value: $style.sizePercent, range: 50...200, suffix: "%")
             slider("Line height", value: $style.lineHeight, range: 0.8...3, suffix: "")

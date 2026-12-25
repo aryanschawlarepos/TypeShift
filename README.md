@@ -73,7 +73,7 @@ This Windows workspace cannot compile or sign the iOS targets.
 3. In Safari, open `https://example.com`.
 4. Open the TypeShift popup and confirm the site is recognized.
 5. Reload the page. Body text should use Atkinson Hyperlegible if the font can load. If a site blocks the font, size and spacing should still change.
-6. In the Safari popup, choose another reading font such as Literata or OpenDyslexic, then reload and confirm the page uses that face.
+6. In the Safari popup, search or filter for another reading font such as Literata or OpenDyslexic, then reload and confirm the page uses that face with open line spacing.
 7. Turn Enable TypeShift off in the popup, reload, and confirm the original styling returns.
 8. Turn the site rule off in the app, reload, and confirm the page is unchanged.
 

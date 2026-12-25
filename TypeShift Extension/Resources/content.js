@@ -3,7 +3,7 @@
   const shared = globalThis.TypeShiftShared;
   const fonts = globalThis.TypeShiftFonts || [];
   const STYLE_ID = "typeshift-style";
-  const SKIP = "pre, code, kbd, samp, var, math, svg, svg *, .fa, .fas, .far, .fab, .material-icons, [class*='icon'], [class*='Icon']";
+  const SKIP_FONT = ":not(script):not(style):not(noscript):not(svg):not(pre):not(code):not(kbd):not(samp):not(math):not(.fa):not(.fas):not(.far):not(.fab):not(.material-icons)";
 
   const state = {
     settings: shared.cloneSettings(shared.DEFAULT_SETTINGS),
@@ -28,23 +28,24 @@
 
   function styleCss(style) {
     const align = style.alignment === "siteDefault" ? "" : `text-align: ${style.alignment} !important;`;
+    const tracking = style.letterSpacing === 0 ? "" : `letter-spacing: ${style.letterSpacing}px !important;`;
+    const wordSpacing = style.wordSpacing === 0 ? "" : `word-spacing: ${style.wordSpacing}px !important;`;
+    const size = style.sizePercent === 100 ? "" : `font-size: ${style.sizePercent}% !important;`;
+    const paragraphs = style.paragraphSpacing > 0
+      ? `html.typeshift-on p, html.typeshift-on li { margin-bottom: ${style.paragraphSpacing}px !important; }`
+      : "";
     return `
       html.typeshift-on body,
-      html.typeshift-on body *:not(${SKIP}) {
+      html.typeshift-on body *${SKIP_FONT} {
         font-family: ${fallbackStack(style.fontFamily)} !important;
         font-weight: ${style.fontWeight} !important;
         line-height: ${style.lineHeight} !important;
-        letter-spacing: ${style.letterSpacing}px !important;
-        word-spacing: ${style.wordSpacing}px !important;
+        ${tracking}
+        ${wordSpacing}
         ${align}
       }
-      html.typeshift-on body {
-        font-size: ${style.sizePercent}% !important;
-      }
-      html.typeshift-on p,
-      html.typeshift-on li {
-        margin-bottom: ${style.paragraphSpacing}px !important;
-      }
+      ${size ? `html.typeshift-on body { ${size} }` : ""}
+      ${paragraphs}
     `;
   }
 

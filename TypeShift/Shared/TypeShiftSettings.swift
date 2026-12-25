@@ -50,7 +50,7 @@ struct TextStyle: Codable, Equatable {
         fontFamily: "Atkinson Hyperlegible",
         fontWeight: 400,
         sizePercent: 100,
-        lineHeight: 1.5,
+        lineHeight: 1.65,
         letterSpacing: 0,
         wordSpacing: 0,
         paragraphSpacing: 0,

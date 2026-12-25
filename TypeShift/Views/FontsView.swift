@@ -100,9 +100,11 @@ struct FontsView: View {
             }
             Text("The quick brown fox jumps over the lazy dog.")
                 .font(.custom(font.family, size: 20))
+                .lineSpacing(5)
             Text("Sphinx of black quartz, judge my vow.")
                 .font(.custom(font.family, size: 17))
                 .foregroundStyle(.secondary)
+                .lineSpacing(4)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -175,28 +177,25 @@ struct FontGroupEditorView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     TextField("Group name", text: $group.name)
                         .textFieldStyle(.roundedBorder)
-                    Text("Tap bubbles to add or remove fonts.")
+                    Text("Tap a row to add or remove fonts.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    FlowLayout(spacing: 8) {
+                    LazyVStack(spacing: 8) {
                         ForEach(TypeShiftSettings.bundledFonts) { font in
                             let included = group.fontIDs.contains(font.id)
-                            Button {
-                                if included {
-                                    group.fontIDs.removeAll { $0 == font.id }
-                                } else {
-                                    group.fontIDs.append(font.id)
+                            FontChoiceRow(
+                                font: font,
+                                selected: included,
+                                favorite: store.isFavorite(font.id),
+                                showsFavorite: false,
+                                onSelect: {
+                                    if included {
+                                        group.fontIDs.removeAll { $0 == font.id }
+                                    } else {
+                                        group.fontIDs.append(font.id)
+                                    }
                                 }
-                            } label: {
-                                Text(font.family)
-                                    .font(.custom(font.family, size: 15))
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(Capsule().fill(included ? Color.accentColor : Color.secondary.opacity(0.12)))
-                                    .foregroundStyle(included ? Color.white : Color.primary)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(included ? .isSelected : [])
+                            )
                         }
                     }
                 }

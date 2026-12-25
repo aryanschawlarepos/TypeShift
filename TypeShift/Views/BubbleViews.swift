@@ -95,9 +95,10 @@ struct FontBubble: View {
                 .font(.custom(font.family, size: 15))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
+                .lineSpacing(4)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 108, alignment: .topLeading)
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 120, alignment: .topLeading)
         .background(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(selected ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.08))
@@ -111,5 +112,50 @@ struct FontBubble: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityLabel("\(font.family)\(favorite ? ", favorite" : "")")
+    }
+}
+
+struct FontChoiceRow: View {
+    let font: FontRecord
+    let selected: Bool
+    let favorite: Bool
+    var showsFavorite: Bool = true
+    var onSelect: () -> Void
+    var onFavorite: () -> Void = {}
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button(action: onSelect) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(font.family)
+                        .font(.custom(font.family, size: 17))
+                        .lineSpacing(3)
+                    Text("The quick brown fox")
+                        .font(.custom(font.family, size: 14))
+                        .foregroundStyle(selected ? Color.white.opacity(0.86) : Color.secondary)
+                        .lineSpacing(3)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+            if showsFavorite {
+                Button(action: onFavorite) {
+                    Image(systemName: favorite ? "star.fill" : "star")
+                        .foregroundStyle(selected ? Color.white : (favorite ? Color.accentColor : Color.secondary))
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(favorite ? "Remove \(font.family) from favorites" : "Add \(font.family) to favorites")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(selected ? Color.accentColor : Color.secondary.opacity(0.08))
+        )
+        .foregroundStyle(selected ? Color.white : Color.primary)
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

@@ -24,17 +24,31 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
   margin: 0;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 body {
-  width: 340px;
-  padding: 16px;
+  width: 360px;
+  max-height: 540px;
+  padding: 14px;
   background: var(--paper);
   color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body > * {
+  flex-shrink: 0;
 }
 
 header {
@@ -46,14 +60,14 @@ header {
 
 h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 #domain,
 #status {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .switch {
@@ -64,90 +78,137 @@ h1 {
 }
 
 #preview {
-  margin: 14px 0;
-  padding: 14px;
-  border-radius: 20px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
   background: var(--card);
   box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 17px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.bubbles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.fonts {
-  max-height: 240px;
-  overflow: auto;
-  margin-top: 12px;
-  padding-bottom: 4px;
-}
-
-button.bubble {
-  appearance: none;
+.search input {
+  width: 100%;
+  box-sizing: border-box;
   border: 0;
-  border-radius: 999px;
-  padding: 8px 12px;
-  background: var(--bubble);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--card);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
-  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-button.bubble[aria-selected="true"],
-button.bubble[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-button.bubble:focus-visible {
+.search input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.font-bubble {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  background: var(--bubble);
-  padding-right: 8px;
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  scrollbar-width: none;
 }
 
-.font-bubble[aria-selected="true"] {
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.font-list {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  gap: 8px;
+  min-height: 180px;
+  max-height: 280px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+button.bubble,
+.font-row {
+  appearance: none;
+  border: 0;
+  background: var(--bubble);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button.bubble {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  min-height: 32px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+button.bubble[aria-selected="true"] {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.font-bubble .bubble {
+.font-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.font-row[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.font-row .name {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  border: 0;
   background: transparent;
   color: inherit;
-  padding-right: 4px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
 }
 
 .star {
   border: 0;
   background: transparent;
   color: inherit;
-  padding: 0 2px;
-  font-size: 13px;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 16px;
   cursor: pointer;
 }
 
+button:focus-visible,
 .star:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  button.bubble {
-    transition: transform 120ms ease, background-color 120ms ease;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
 
-  button.bubble:active {
-    transform: scale(0.97);
+@media (prefers-reduced-motion: no-preference) {
+  button.bubble,
+  .font-row {
+    transition: background-color 120ms ease;
   }
 }

@@ -4,13 +4,17 @@ struct FontPickerView: View {
     @EnvironmentObject private var store: SettingsStore
     @Binding var fontFamily: String
     @State private var filter: FontLibraryFilter = .all
+    @State private var query = ""
 
     private var fonts: [FontRecord] {
-        filteredFonts(filter: filter, query: "", settings: store.settings)
+        filteredFonts(filter: filter, query: query, settings: store.settings)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            TextField("Search fonts", text: $query)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(libraryFilters(settings: store.settings), id: \.self) { item in
@@ -20,27 +24,25 @@ struct FontPickerView: View {
                     }
                 }
             }
-            FlowLayout(spacing: 8) {
-                ForEach(fonts) { font in
-                    Button {
-                        fontFamily = font.family
-                        store.rememberRecent(font.id)
-                    } label: {
-                        Text(font.family)
-                            .font(.custom(font.family, size: 15))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(
-                                Capsule().fill(font.family == fontFamily ? Color.accentColor : Color.secondary.opacity(0.12))
-                            )
-                            .foregroundStyle(font.family == fontFamily ? Color.white : Color.primary)
+            ScrollView {
+                LazyVStack(spacing: 8) {
+                    ForEach(fonts) { font in
+                        FontChoiceRow(
+                            font: font,
+                            selected: font.family == fontFamily,
+                            favorite: store.isFavorite(font.id),
+                            onSelect: {
+                                fontFamily = font.family
+                                store.rememberRecent(font.id)
+                            },
+                            onFavorite: { store.toggleFavorite(font.id) }
+                        )
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(font.family == fontFamily ? .isSelected : [])
                 }
             }
+            .frame(maxHeight: 280)
             if fonts.isEmpty {
-                Text("No fonts in this bubble yet.")
+                Text("No fonts match this filter.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
