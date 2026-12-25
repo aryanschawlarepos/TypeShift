@@ -8,6 +8,12 @@ const statusEl = document.getElementById("status");
 const filtersEl = document.getElementById("filters");
 const fontsEl = document.getElementById("fonts");
 const searchEl = document.getElementById("font-search");
+const sizeDownEl = document.getElementById("size-down");
+const sizeUpEl = document.getElementById("size-up");
+const sizeValueEl = document.getElementById("size-value");
+const SIZE_STEP = 10;
+const SIZE_MIN = 50;
+const SIZE_MAX = 200;
 
 let currentHost = "";
 let currentSettings = shared.cloneSettings(shared.DEFAULT_SETTINGS);
@@ -164,8 +170,41 @@ async function renderPreview(family) {
   const style = currentStyle();
   previewEl.style.fontFamily = `"${family}", sans-serif`;
   previewEl.style.lineHeight = String(style.lineHeight);
+  previewEl.style.fontSize = `${16 * style.sizePercent / 100}px`;
+  renderSize(style.sizePercent);
   const record = fontByFamily(family);
   if (record) await loadFace(record);
+}
+
+function renderSize(sizePercent) {
+  const size = shared.sanitizeStyle({ sizePercent }).sizePercent;
+  sizeValueEl.textContent = `${Math.round(size)}%`;
+  sizeDownEl.disabled = size <= SIZE_MIN;
+  sizeUpEl.disabled = size >= SIZE_MAX;
+}
+
+function siteStyleFor(settings) {
+  const existing = shared.findSiteRule(settings, { hostname: currentHost, pathname: "/" });
+  return shared.sanitizeStyle({
+    ...((existing && existing.style) || settings.defaultStyle),
+    fontFamily: selectedFamily
+  });
+}
+
+function writeSiteStyle(settings, style) {
+  const existing = shared.findSiteRule(settings, { hostname: currentHost, pathname: "/" });
+  if (existing) {
+    existing.enabled = true;
+    existing.style = shared.sanitizeStyle(style);
+    return;
+  }
+  settings.sites.push({
+    id: crypto.randomUUID(),
+    pattern: currentHost,
+    matchKind: "domain",
+    enabled: true,
+    style: shared.sanitizeStyle(style)
+  });
 }
 
 function previewMode() {
@@ -259,25 +298,27 @@ async function chooseFont(font) {
   }
   selectedFamily = font.family;
   const next = shared.cloneSettings(currentSettings);
-  const existing = shared.findSiteRule(next, { hostname: currentHost, pathname: "/" });
-  if (existing) {
-    existing.enabled = true;
-    existing.style = shared.sanitizeStyle({ ...(existing.style || next.defaultStyle), fontFamily: font.family });
-  } else {
-    next.sites.push({
-      id: crypto.randomUUID(),
-      pattern: currentHost,
-      matchKind: "domain",
-      enabled: true,
-      style: shared.sanitizeStyle({ ...next.defaultStyle, fontFamily: font.family })
-    });
-  }
+  writeSiteStyle(next, { ...siteStyleFor(next), fontFamily: font.family });
   next.recentFontIDs = [font.id, ...(next.recentFontIDs || []).filter((id) => id !== font.id)].slice(0, 12);
-  renderPreview(font.family);
   await saveSettings(next);
+  await renderPreview(font.family);
   renderFilters();
   renderFonts();
   statusEl.textContent = `This site uses ${font.family}. Reload if the page does not update.`;
+}
+
+async function changeSize(delta) {
+  if (!currentHost) {
+    statusEl.textContent = "Open a website to change the font size.";
+    return;
+  }
+  const next = shared.cloneSettings(currentSettings);
+  const style = siteStyleFor(next);
+  style.sizePercent = style.sizePercent + delta;
+  writeSiteStyle(next, style);
+  await saveSettings(next);
+  await renderPreview(selectedFamily);
+  updateStatus();
 }
 
 async function toggleFavorite(font) {
@@ -294,6 +335,18 @@ async function toggleFavorite(font) {
 searchEl.addEventListener("input", () => {
   searchQuery = searchEl.value;
   renderFonts();
+});
+
+sizeDownEl.addEventListener("click", () => {
+  changeSize(-SIZE_STEP).catch((error) => {
+    statusEl.textContent = String(error && error.message ? error.message : error);
+  });
+});
+
+sizeUpEl.addEventListener("click", () => {
+  changeSize(SIZE_STEP).catch((error) => {
+    statusEl.textContent = String(error && error.message ? error.message : error);
+  });
 });
 
 enabledEl.addEventListener("change", async () => {

@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TypeShift</title>
+    <script>
+      if (/iPhone|iPod/.test(navigator.userAgent)) {
+        document.documentElement.classList.add("ios-sheet");
+      }
+    </script>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
@@ -18,6 +23,14 @@
       </label>
     </header>
     <p id="preview">The quick brown fox jumps over the lazy dog.</p>
+    <div class="size-row">
+      <span id="size-label">Size</span>
+      <div class="size-stepper">
+        <button id="size-down" type="button" aria-label="Decrease font size">−</button>
+        <span id="size-value" aria-live="polite">100%</span>
+        <button id="size-up" type="button" aria-label="Increase font size">+</button>
+      </div>
+    </div>
     <label class="search">
       <span class="sr-only">Search fonts</span>
       <input id="font-search" type="search" placeholder="Search fonts" autocomplete="off" />
