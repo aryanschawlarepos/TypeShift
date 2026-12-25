@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TypeShift</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>TypeShift</h1>
+        <p id="domain">Loading…</p>
+      </div>
+      <label class="switch">
+        <span>On</span>
+        <input id="global-enabled" type="checkbox" />
+      </label>
+    </header>
+    <p id="preview">The quick brown fox jumps over the lazy dog.</p>
+    <div id="filters" class="bubbles" role="tablist" aria-label="Font filters"></div>
+    <div id="fonts" class="bubbles fonts" role="listbox" aria-label="Reading fonts"></div>
+    <p id="status">Reading saved settings…</p>
+    <script src="shared.js"></script>
+    <script src="fonts.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

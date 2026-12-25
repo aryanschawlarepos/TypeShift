@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* TypeShiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000001 /* TypeShiftApp.swift */; };
+		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* ContentView.swift */; };
+		A10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000004 /* Assets.xcassets */; };
+		A10000000000000000000004 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000006 /* AppGroup.swift */; };
+		A10000000000000000000005 /* TypeShiftSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* TypeShiftSettings.swift */; };
+		A10000000000000000000006 /* SharedSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000008 /* SharedSettingsStore.swift */; };
+		A10000000000000000000007 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000009 /* SettingsStore.swift */; };
+		A10000000000000000000008 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000010 /* RootTabView.swift */; };
+		A10000000000000000000009 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000011 /* OnboardingView.swift */; };
+		A1000000000000000000000A /* SitesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000012 /* SitesView.swift */; };
+		A1000000000000000000000B /* GroupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000013 /* GroupsView.swift */; };
+		A1000000000000000000000C /* FontsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000014 /* FontsView.swift */; };
+		A1000000000000000000000D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000015 /* SettingsView.swift */; };
+		A1000000000000000000000E /* StyleEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000016 /* StyleEditorView.swift */; };
+		A10000000000000000000023 /* BubbleViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000019 /* BubbleViews.swift */; };
+		A10000000000000000000024 /* FontPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001A /* FontPickerView.swift */; };
+		A1000000000000000000000F /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000017 /* Fonts */; };
+		A10000000000000000000010 /* FontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000018 /* FontCatalog.swift */; };
+		A10000000000000000000021 /* fonts.js in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000033 /* fonts.js */; };
+		A10000000000000000000011 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* SafariWebExtensionHandler.swift */; };
+		A10000000000000000000012 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000006 /* AppGroup.swift */; };
+		A10000000000000000000013 /* TypeShiftSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* TypeShiftSettings.swift */; };
+		A10000000000000000000014 /* SharedSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000008 /* SharedSettingsStore.swift */; };
+		A10000000000000000000022 /* FontCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000018 /* FontCatalog.swift */; };
+		A10000000000000000000015 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000023 /* manifest.json */; };
+		A10000000000000000000016 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000024 /* background.js */; };
+		A10000000000000000000017 /* shared.js in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000031 /* shared.js */; };
+		A10000000000000000000018 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000025 /* content.js */; };
+		A10000000000000000000019 /* content.css in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000026 /* content.css */; };
+		A1000000000000000000001A /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000027 /* popup.html */; };
+		A1000000000000000000001B /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000028 /* popup.css */; };
+		A1000000000000000000001C /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000029 /* popup.js */; };
+		A1000000000000000000001D /* images in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000030 /* images */; };
+		A1000000000000000000001E /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000032 /* fonts */; };
+		A1000000000000000000001F /* TypeShift Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F10000000000000000000041 /* TypeShift Extension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000020 /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000000000000000000050 /* SafariServices.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F80000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F50000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F40000000000000000000002;
+			remoteInfo = "TypeShift Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F30000000000000000000004 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1000000000000000000001F /* TypeShift Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F10000000000000000000001 /* TypeShiftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeShiftApp.swift; sourceTree = "<group>"; };
+		F10000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F10000000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F10000000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F10000000000000000000005 /* TypeShift.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TypeShift.entitlements; sourceTree = "<group>"; };
+		F10000000000000000000006 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		F10000000000000000000007 /* TypeShiftSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeShiftSettings.swift; sourceTree = "<group>"; };
+		F10000000000000000000008 /* SharedSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSettingsStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000009 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000010 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		F10000000000000000000011 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F10000000000000000000012 /* SitesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SitesView.swift; sourceTree = "<group>"; };
+		F10000000000000000000013 /* GroupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupsView.swift; sourceTree = "<group>"; };
+		F10000000000000000000014 /* FontsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontsView.swift; sourceTree = "<group>"; };
+		F10000000000000000000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F10000000000000000000016 /* StyleEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleEditorView.swift; sourceTree = "<group>"; };
+		F10000000000000000000019 /* BubbleViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleViews.swift; sourceTree = "<group>"; };
+		F1000000000000000000001A /* FontPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontPickerView.swift; sourceTree = "<group>"; };
+		F10000000000000000000017 /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = "<group>"; };
+		F10000000000000000000018 /* FontCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontCatalog.swift; sourceTree = "<group>"; };
+		F10000000000000000000033 /* fonts.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = fonts.js; sourceTree = "<group>"; };
+		F10000000000000000000020 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		F10000000000000000000021 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F10000000000000000000022 /* TypeShift_Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TypeShift_Extension.entitlements; sourceTree = "<group>"; };
+		F10000000000000000000023 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		F10000000000000000000024 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
+		F10000000000000000000025 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		F10000000000000000000026 /* content.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = content.css; sourceTree = "<group>"; };
+		F10000000000000000000027 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
+		F10000000000000000000028 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = popup.css; sourceTree = "<group>"; };
+		F10000000000000000000029 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
+		F10000000000000000000030 /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; path = images; sourceTree = "<group>"; };
+		F10000000000000000000031 /* shared.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = shared.js; sourceTree = "<group>"; };
+		F10000000000000000000032 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
+		F10000000000000000000040 /* TypeShift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TypeShift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000041 /* TypeShift Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TypeShift Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000050 /* SafariServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SafariServices.framework; path = System/Library/Frameworks/SafariServices.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F30000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F30000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000020 /* SafariServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F20000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				F20000000000000000000002 /* TypeShift */,
+				F20000000000000000000003 /* TypeShift Extension */,
+				F10000000000000000000050 /* SafariServices.framework */,
+				F20000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F20000000000000000000002 /* TypeShift */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* TypeShiftApp.swift */,
+				F10000000000000000000002 /* ContentView.swift */,
+				F20000000000000000000006 /* Shared */,
+				F20000000000000000000007 /* Store */,
+				F20000000000000000000008 /* Views */,
+				F10000000000000000000017 /* Fonts */,
+				F10000000000000000000004 /* Assets.xcassets */,
+				F10000000000000000000003 /* Info.plist */,
+				F10000000000000000000005 /* TypeShift.entitlements */,
+			);
+			path = TypeShift;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000003 /* TypeShift Extension */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000020 /* SafariWebExtensionHandler.swift */,
+				F20000000000000000000004 /* Resources */,
+				F10000000000000000000021 /* Info.plist */,
+				F10000000000000000000022 /* TypeShift_Extension.entitlements */,
+			);
+			path = "TypeShift Extension";
+			sourceTree = "<group>";
+		};
+		F20000000000000000000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000023 /* manifest.json */,
+				F10000000000000000000024 /* background.js */,
+				F10000000000000000000031 /* shared.js */,
+				F10000000000000000000025 /* content.js */,
+				F10000000000000000000026 /* content.css */,
+				F10000000000000000000027 /* popup.html */,
+				F10000000000000000000028 /* popup.css */,
+				F10000000000000000000029 /* popup.js */,
+				F10000000000000000000030 /* images */,
+				F10000000000000000000032 /* fonts */,
+				F10000000000000000000033 /* fonts.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000040 /* TypeShift.app */,
+				F10000000000000000000041 /* TypeShift Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000006 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000006 /* AppGroup.swift */,
+				F10000000000000000000007 /* TypeShiftSettings.swift */,
+				F10000000000000000000008 /* SharedSettingsStore.swift */,
+				F10000000000000000000018 /* FontCatalog.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000007 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000009 /* SettingsStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		F20000000000000000000008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000010 /* RootTabView.swift */,
+				F10000000000000000000011 /* OnboardingView.swift */,
+				F10000000000000000000012 /* SitesView.swift */,
+				F10000000000000000000013 /* GroupsView.swift */,
+				F10000000000000000000014 /* FontsView.swift */,
+				F10000000000000000000015 /* SettingsView.swift */,
+				F10000000000000000000016 /* StyleEditorView.swift */,
+				F10000000000000000000019 /* BubbleViews.swift */,
+				F1000000000000000000001A /* FontPickerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F40000000000000000000001 /* TypeShift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F70000000000000000000001 /* Build configuration list for PBXNativeTarget "TypeShift" */;
+			buildPhases = (
+				F30000000000000000000001 /* Sources */,
+				F30000000000000000000002 /* Frameworks */,
+				F30000000000000000000003 /* Resources */,
+				F30000000000000000000004 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F80000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = TypeShift;
+			productName = TypeShift;
+			productReference = F10000000000000000000040 /* TypeShift.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F40000000000000000000002 /* TypeShift Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F70000000000000000000002 /* Build configuration list for PBXNativeTarget "TypeShift Extension" */;
+			buildPhases = (
+				F30000000000000000000005 /* Sources */,
+				F30000000000000000000006 /* Frameworks */,
+				F30000000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TypeShift Extension";
+			productName = "TypeShift Extension";
+			productReference = F10000000000000000000041 /* TypeShift Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F50000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F40000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					F40000000000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = F70000000000000000000003 /* Build configuration list for PBXProject "TypeShift" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F20000000000000000000001;
+			productRefGroup = F20000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F40000000000000000000001 /* TypeShift */,
+				F40000000000000000000002 /* TypeShift Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F30000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000003 /* Assets.xcassets in Resources */,
+				A1000000000000000000000F /* Fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F30000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000015 /* manifest.json in Resources */,
+				A10000000000000000000016 /* background.js in Resources */,
+				A10000000000000000000017 /* shared.js in Resources */,
+				A10000000000000000000021 /* fonts.js in Resources */,
+				A10000000000000000000018 /* content.js in Resources */,
+				A10000000000000000000019 /* content.css in Resources */,
+				A1000000000000000000001A /* popup.html in Resources */,
+				A1000000000000000000001B /* popup.css in Resources */,
+				A1000000000000000000001C /* popup.js in Resources */,
+				A1000000000000000000001D /* images in Resources */,
+				A1000000000000000000001E /* fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F30000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* TypeShiftApp.swift in Sources */,
+				A10000000000000000000002 /* ContentView.swift in Sources */,
+				A10000000000000000000004 /* AppGroup.swift in Sources */,
+				A10000000000000000000005 /* TypeShiftSettings.swift in Sources */,
+				A10000000000000000000006 /* SharedSettingsStore.swift in Sources */,
+				A10000000000000000000010 /* FontCatalog.swift in Sources */,
+				A10000000000000000000007 /* SettingsStore.swift in Sources */,
+				A10000000000000000000008 /* RootTabView.swift in Sources */,
+				A10000000000000000000009 /* OnboardingView.swift in Sources */,
+				A1000000000000000000000A /* SitesView.swift in Sources */,
+				A1000000000000000000000B /* GroupsView.swift in Sources */,
+				A1000000000000000000000C /* FontsView.swift in Sources */,
+				A1000000000000000000000D /* SettingsView.swift in Sources */,
+				A1000000000000000000000E /* StyleEditorView.swift in Sources */,
+				A10000000000000000000023 /* BubbleViews.swift in Sources */,
+				A10000000000000000000024 /* FontPickerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F30000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000011 /* SafariWebExtensionHandler.swift in Sources */,
+				A10000000000000000000012 /* AppGroup.swift in Sources */,
+				A10000000000000000000013 /* TypeShiftSettings.swift in Sources */,
+				A10000000000000000000014 /* SharedSettingsStore.swift in Sources */,
+				A10000000000000000000022 /* FontCatalog.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F80000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F40000000000000000000002 /* TypeShift Extension */;
+			targetProxy = F80000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F60000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TypeShift/TypeShift.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TypeShift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.typeshift.safari;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F60000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TypeShift/TypeShift.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TypeShift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.typeshift.safari;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F60000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "TypeShift Extension/TypeShift_Extension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "TypeShift Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.typeshift.safari.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F60000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "TypeShift Extension/TypeShift_Extension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "TypeShift Extension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.typeshift.safari.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F60000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F60000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F70000000000000000000001 /* Build configuration list for PBXNativeTarget "TypeShift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F60000000000000000000001 /* Debug */,
+				F60000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F70000000000000000000002 /* Build configuration list for PBXNativeTarget "TypeShift Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F60000000000000000000003 /* Debug */,
+				F60000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F70000000000000000000003 /* Build configuration list for PBXProject "TypeShift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F60000000000000000000005 /* Debug */,
+				F60000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F50000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light dark;
+  --ink: #1c2428;
+  --muted: #5d6b73;
+  --paper: #f4efe6;
+  --card: #fffaf3;
+  --bubble: #e7e0d4;
+  --accent: #2e5c6b;
+  --accent-ink: #f7f3ec;
+  --line: rgba(28, 36, 40, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f4efe6;
+    --muted: #b7c0c4;
+    --paper: #1a2124;
+    --card: #232c30;
+    --bubble: #2d383d;
+    --accent: #8fb8c4;
+    --accent-ink: #142026;
+    --line: rgba(244, 239, 230, 0.08);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  width: 340px;
+  padding: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+#domain,
+#status {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+#preview {
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fonts {
+  max-height: 240px;
+  overflow: auto;
+  margin-top: 12px;
+  padding-bottom: 4px;
+}
+
+button.bubble {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: var(--bubble);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button.bubble[aria-selected="true"],
+button.bubble[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+button.bubble:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-bubble {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--bubble);
+  padding-right: 8px;
+}
+
+.font-bubble[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.font-bubble .bubble {
+  background: transparent;
+  color: inherit;
+  padding-right: 4px;
+}
+
+.star {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 2px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.star:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button.bubble {
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  button.bubble:active {
+    transform: scale(0.97);
+  }
+}

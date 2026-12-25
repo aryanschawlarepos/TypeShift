@@ -1,0 +1,3 @@
+html.typeshift-on body {
+  font-family: var(--typeshift-font, "Atkinson Hyperlegible"), "Atkinson Hyperlegible", sans-serif;
+}
